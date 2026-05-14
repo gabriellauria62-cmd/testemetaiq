@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MetaIQ — Fluxo IA de Campanha</title>
+  <style>
+    :root{
+      --bg:#f7f8fc;--card:#fff;--line:#e4e8f3;--text:#121a35;--muted:#6b7390;
+      --purple:#6d35d4;--purple2:#5b21b6;--soft:#f0e9ff;--green:#24945c;--greenSoft:#eaf8f0;
+      --blue:#2877ed;--blueSoft:#eaf2ff;--orange:#df7a16;--orangeSoft:#fff4e4;--red:#c83f3f;--redSoft:#fff0f0;
+      --shadow:0 18px 45px rgba(39,48,82,.08);--radius:18px
+    }
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.sidebar{background:#fff;border-right:1px solid var(--line);padding:26px 22px;position:sticky;top:0;height:100vh}.brand{display:flex;gap:12px;align-items:center;font-weight:900;font-size:26px;margin-bottom:28px}.logo{width:34px;height:34px;background:linear-gradient(135deg,#8b5cf6,#4f46e5);border-radius:10px;display:grid;place-items:center;color:#fff}.new{width:100%;border:0;color:#fff;background:linear-gradient(135deg,#7c3aed,#5b21b6);padding:15px 18px;border-radius:10px;font-weight:800;margin-bottom:28px;box-shadow:0 12px 24px rgba(109,53,212,.25)}.nav-title{font-size:12px;color:#8a93ad;font-weight:900;margin:24px 8px 10px;text-transform:uppercase}.nav{display:flex;gap:12px;align-items:center;padding:12px 10px;border-radius:12px;color:#233050;font-size:14px}.nav.active{color:var(--purple);background:var(--soft);font-weight:900}
+    .topbar{height:74px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:18px;padding:0 34px;position:sticky;top:0;z-index:5}.avatar{width:42px;height:42px;border-radius:50%;background:var(--purple2);color:#fff;display:grid;place-items:center;font-weight:900}.content{padding:24px 40px 44px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:28px}.step{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13px;padding:12px;border-radius:16px;border:1px solid transparent;cursor:pointer}.step.active{background:#fff;border-color:var(--line);box-shadow:var(--shadow)}.bubble{width:32px;height:32px;border-radius:50%;border:1px solid #cfd6ea;display:grid;place-items:center;font-weight:900;background:#fff;flex:0 0 auto}.step.done .bubble{background:#58ad7a;color:#fff;border:0}.step.active .bubble{background:var(--purple);color:#fff;border:0}.step strong{display:block;color:var(--text);font-size:14px}
+    .layout{display:grid;grid-template-columns:minmax(0,1fr)350px;gap:28px}.page{display:none}.page.active{display:block}h1{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}h2{margin:0;font-size:19px}.subtitle{color:var(--muted);margin:0 0 22px;line-height:1.5}.card,.side-card,.kpi,.aud-card,.review{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.card{padding:22px;margin-bottom:18px}.side{display:grid;gap:18px;align-content:start}.side-card{padding:20px}.primary{border:0;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;padding:14px 18px;border-radius:12px;font-weight:900;box-shadow:0 12px 24px rgba(109,53,212,.2)}.secondary{border:1px solid #d6ddec;background:#fff;color:#263453;padding:13px 16px;border-radius:12px;font-weight:850}.ghost{background:#fff;border:1px solid #d9dff0;color:var(--purple);border-radius:10px;padding:10px 14px;font-weight:850}.danger{border:1px solid #f0b8b8;background:var(--redSoft);color:var(--red);padding:12px 14px;border-radius:12px;font-weight:850}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+    textarea{width:100%;min-height:170px;border:1px solid #d8deef;border-radius:16px;padding:18px;resize:vertical;line-height:1.55}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.quick div{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px}.quick label{display:block;color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;margin-bottom:8px}.quick input,.quick select{width:100%;border:0;outline:0;font-weight:800;color:var(--text)}
+    .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:24px}.kpi{padding:20px;text-align:center;min-height:126px}.kpi small{color:var(--purple);font-weight:900}.kpi strong{display:block;margin-top:12px;font-size:28px}.kpi span{display:block;margin-top:5px;color:var(--muted);font-size:12px}.head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 14px;gap:12px}.audiences{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.aud-card{padding:18px}.cold{border-color:#cbeed7;background:linear-gradient(180deg,#fff,#f4fff8)}.warm{border-color:#cddfff;background:linear-gradient(180deg,#fff,#f5f9ff)}.hot{border-color:#ffd79b;background:linear-gradient(180deg,#fff,#fff8ee)}.aud-top{display:flex;justify-content:space-between;gap:10px}.aud-title{font-weight:950;font-size:16px}.badge{display:inline-flex;font-size:12px;padding:6px 9px;border-radius:999px;font-weight:950;margin-top:7px}.green{background:var(--greenSoft);color:var(--green)}.blue{background:var(--blueSoft);color:var(--blue)}.orange{background:var(--orangeSoft);color:var(--orange)}.purple{background:var(--soft);color:var(--purple)}.aud-desc{color:var(--muted);font-size:13px;line-height:1.45;margin:10px 0 14px}.budget{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}.budget strong{font-size:22px;color:var(--purple)}.budget small{color:var(--muted)}.tags{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}.tag{border:1px solid #d9e1f3;border-radius:999px;padding:5px 9px;font-size:11px;background:#fff}.creative{border:1px dashed #cfd6ea;border-radius:14px;padding:12px;background:rgba(255,255,255,.75);margin-top:12px}.creative small{display:block;color:var(--muted);font-weight:950;text-transform:uppercase;margin-bottom:8px}.preview{height:110px;border-radius:12px;background:linear-gradient(135deg,#ede9fe,#e0f2fe);display:grid;place-items:center;color:#3b2f75;font-weight:950;margin-bottom:10px;text-align:center;padding:10px}.creative-image{width:100%;height:110px;object-fit:cover;border-radius:12px}.drawer pre{white-space:pre-wrap;background:#f5f7ff;border:1px solid #d5dbf0;border-radius:14px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1a2541;line-height:1.5}.copy{font-size:12px;color:#33405f;line-height:1.45}
+    .strategy{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.list{display:grid;gap:14px}.row{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:16px;background:#fff}.icon{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--purple);display:grid;place-items:center;font-weight:950}.row small{color:var(--muted)}.review-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.review{padding:18px}.checks{display:grid;gap:11px;margin:0;padding:0;list-style:none;color:#33405f;font-size:14px}.checks li:before{content:'✓';color:var(--green);font-weight:950;margin-right:8px}.warn li:before{content:'⚠';color:var(--orange)}.summary{display:grid;grid-template-columns:30px 1fr;gap:10px;margin:15px 0;color:#263453;font-size:13px}.summary strong{display:block;color:var(--text);margin-bottom:3px}.warning{background:#fff8eb;border-color:#ffd99f}.success{background:#f1fbf5;border-color:#bfe8cd}.hero{text-align:center;padding:40px}.big{width:74px;height:74px;margin:0 auto 18px;background:var(--greenSoft);color:var(--green);border-radius:50%;display:grid;place-items:center;font-size:38px;font-weight:950}.log{text-align:left;max-width:720px;margin:24px auto 0;background:#101729;color:#d9e4ff;border-radius:18px;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.8}
+    .drawer{position:fixed;right:-500px;top:0;width:480px;height:100vh;background:#fff;border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(20,30,60,.15);z-index:10;transition:.25s ease;padding:24px;overflow:auto}.drawer.open{right:0}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.close{border:0;background:var(--soft);color:var(--purple);width:34px;height:34px;border-radius:10px;font-weight:950}.field{margin-bottom:16px}.field label{display:block;font-size:13px;font-weight:850;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #d8deef;border-radius:12px;padding:12px;background:#fff}.field textarea{min-height:90px}.mobile-footer{display:none;position:sticky;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--line);padding:12px;z-index:6}
+    @media(max-width:1200px){.app{grid-template-columns:1fr}.sidebar{display:none}.layout,.strategy{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.audiences,.review-grid,.quick{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.content{padding:18px}.topbar{padding:0 18px;justify-content:space-between}.drawer{width:100%;right:-100%}.mobile-footer{display:block}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">◆</div>MetaIQ</div><button class="new" onclick="goTo(1)">+ Nova Campanha</button>
+    <div class="nav">⌂ Dashboard</div><div class="nav-title">Campanhas</div><div class="nav">▣ Campanhas</div><div class="nav active">✦ Nova Campanha</div><div class="nav">☑ Rascunhos</div><div class="nav-title">Ativos</div><div class="nav">◎ Públicos</div><div class="nav">▧ Criativos</div><div class="nav">☏ Leads</div><div class="nav-title">Relatórios</div><div class="nav">▥ Performance</div><div class="nav">◌ Insights</div>
+  </aside>
+  <main>
+    <div class="topbar"><span class="badge purple">Campanha pausada por padrão</span><span>🔔</span><span>?</span><div class="avatar">AC</div><div><strong>Clínica Sorriso</strong><br><small>Administrador</small></div></div>
+    <div class="content"><div class="steps" id="steps"></div>
+      <div class="layout"><section>
+        <div class="page active" data-page="1">
+          <h1>1. Briefing da campanha</h1><p class="subtitle">Descreva o objetivo. A IA vai transformar isso em públicos, conjuntos, criativos e revisão técnica.</p>
+          <div class="card"><textarea>Quero captar novos pacientes para implante dentário em Curitiba. Orçamento de R$ 2.000 por mês. Quero levar para WhatsApp. A clínica já tem Instagram ativo e algumas pessoas interagindo com os posts.</textarea>
+            <div class="quick"><div><label>Objetivo</label><select><option>Leads via WhatsApp</option></select></div><div><label>Orçamento</label><input value="R$ 2.000/mês"></div><div><label>Região</label><input value="Curitiba - PR"></div><div><label>Destino</label><select><option>WhatsApp</option><option>Site</option></select></div><div><label>Segmento</label><input value="Clínica odontológica"></div><div><label>Oferta</label><input value="Avaliação para implante"></div></div>
+            <div class="field"><label>Upload de imagens</label><input type="file" accept="image/*" multiple onchange="handleBriefingUpload(event)"></div>
+            <div class="audiences" id="briefingPreview" style="margin-top:16px"></div>
+            <div class="actions"><button class="primary" onclick="generateStrategy()">Gerar estratégia com IA →</button><button class="secondary">Salvar rascunho</button></div>
+          </div>
+          <div class="card"><h2>O que a IA vai gerar</h2><ul class="checks"><li>3 públicos reais: frio, morno e quente.</li><li>3 conjuntos com orçamento e otimização.</li><li>3 criativos com imagem, copy, headline e CTA.</li><li>Revisão final com riscos e payload pronto.</li></ul></div>
+        </div>
+        <div class="page" data-page="2">
+          <h1>2. Estratégia recomendada pela IA ✨</h1><p class="subtitle">A IA cria a estratégia visual. Cada card vira dado editável na próxima etapa.</p>
+          <div class="kpis"><div class="kpi"><small>Score</small><strong>89</strong><span>estrutura forte</span></div><div class="kpi"><small>Risco</small><strong style="color:var(--green)">Baixo</strong><span>seguro para iniciar</span></div><div class="kpi"><small>Orçamento</small><strong>R$ 2.000</strong><span>mensal</span></div><div class="kpi"><small>Públicos</small><strong>3</strong><span>frio/morno/quente</span></div><div class="kpi"><small>Criativos</small><strong>3</strong><span>um por público</span></div></div>
+          <div class="head"><h2>Estrutura executável</h2><button class="ghost" onclick="openDrawer('technical')">Ver detalhes técnicos</button></div><div class="audiences" id="audienceCards"></div>
+          <div class="card"><h2>Por que essa estrutura?</h2><ul class="checks"><li>Separa aquisição, consideração e conversão.</li><li>Cada público recebe criativo alinhado ao nível de intenção.</li><li>Orçamento prioriza alcance frio sem abandonar remarketing.</li><li>Todos os conjuntos nascem pausados.</li></ul><div class="actions"><button class="secondary" onclick="goTo(1)">← Voltar</button><button class="primary" onclick="goTo(3)">Transformar em campos editáveis →</button></div></div>
+        </div>
+        <div class="page" data-page="3">
+          <h1>3. Revisão operacional</h1><p class="subtitle">Agora a estratégia sai da telinha e vira campanha editável: públicos, ad sets, criativos e payload.</p>
+          <div class="strategy"><div class="card"><div class="head"><h2>Conjuntos gerados</h2><button class="ghost" onclick="openDrawer('adsets')">Editar todos</button></div><div class="list"><div class="row"><div class="icon">F</div><div><strong>Cold — Implante Curitiba</strong><br><small>R$ 800/mês · WhatsApp · Feed + Stories + Reels</small></div><button class="ghost" onclick="openDrawer('cold')">Editar</button></div><div class="row"><div class="icon">M</div><div><strong>Warm — Engajados Instagram 30d</strong><br><small>R$ 600/mês · Instagram + Facebook</small></div><button class="ghost" onclick="openDrawer('warm')">Editar</button></div><div class="row"><div class="icon">Q</div><div><strong>Hot — Clique WhatsApp e mensagens</strong><br><small>R$ 600/mês · Alta intenção</small></div><button class="ghost" onclick="openDrawer('hot')">Editar</button></div></div></div><div class="card"><h2>Validação técnica</h2><ul class="checks"><li>Orçamento bate com briefing.</li><li>Status inicial pausado.</li><li>CTA compatível com WhatsApp.</li><li>Segmentação fria tem interesses reais.</li></ul><ul class="checks warn" style="margin-top:16px"><li>Confirmar público de engajados no Meta.</li><li>Remarketing depende de fonte válida.</li></ul></div></div>
+          <div class="head"><h2>Criativos por público</h2><button class="ghost" onclick="openDrawer('creative')">Gerar variações com IA</button></div><div class="audiences" id="creativeCards"></div><div class="actions"><button class="secondary" onclick="goTo(2)">← Estratégia</button><button class="primary" onclick="goTo(4)">Ir para aprovação final →</button></div>
+        </div>
+        <div class="page" data-page="4">
+          <h1>4. Aprovação final</h1><p class="subtitle">Última checagem antes de publicar. Aqui o usuário vê exatamente o que vai nascer no Meta Ads.</p>
+          <div class="review-grid"><div class="review success"><h3>✅ Pronto para publicar pausado</h3><ul class="checks"><li>Campanha: Implante Dentário Curitiba</li><li>Objetivo: Leads via WhatsApp</li><li>3 Ad Sets configurados</li><li>3 criativos associados</li><li>Status inicial: PAUSED</li></ul></div><div class="review"><h3>📊 Distribuição</h3><ul class="checks"><li>Frio: R$ 800</li><li>Morno: R$ 600</li><li>Quente: R$ 600</li><li>Total: R$ 2.000/mês</li></ul></div><div class="review warning"><h3>⚠️ Confirmar</h3><ul class="checks warn"><li>Público morno precisa existir na conta Meta.</li><li>Se não houver remarketing, publicar frio + morno.</li></ul></div><div class="review"><h3>🧾 Payload técnico</h3><ul class="checks"><li>campaign.status = PAUSED</li><li>adSets.length = 3</li><li>creative.imageHash presente</li><li>storeId validado</li></ul><button class="ghost" onclick="openDrawer('payload')">Ver payload</button></div></div>
+          <div class="review warning" id="validationErrors" style="display:none;margin-top:18px;padding:18px;"><h3>🚫 Erros antes da publicação</h3><ul class="checks warn" id="validationList"></ul></div>
+          <div class="card"><h2>Comparação de criativos</h2><div class="audiences" id="compareCards"></div></div>
+          <div class="card"><h2>Decisão executiva da IA</h2><p class="subtitle">Estrutura recomendada para teste inicial. Se a conta não tiver públicos suficientes, publicar frio + morno e criar remarketing após 7–14 dias.</p><div class="actions"><button class="secondary" onclick="goTo(3)">← Ajustar</button><button class="primary" onclick="publishCampaign()">Publicar campanha pausada →</button><button class="danger">Salvar sem publicar</button></div></div>
+        </div>
+        <div class="page" data-page="5"><div class="card hero"><div class="big">✓</div><h1>Campanha enviada para o Meta Ads</h1><p class="subtitle">A campanha nasceu pausada, com 3 conjuntos de anúncios e criativos vinculados.</p><div class="log">✓ Campaign criada: cmp_123 · PAUSED<br>✓ AdSet frio criado · R$ 800<br>✓ AdSet morno criado · R$ 600<br>✓ AdSet quente criado · R$ 600<br>✓ Creatives criados com image_hash<br>✓ Ads criados e pausados<br>✓ Execution COMPLETED</div><div class="actions" style="justify-content:center"><button class="primary">Abrir campanha</button><button class="secondary" onclick="goTo(1)">Criar nova</button></div></div></div>
+      </section>
+      <aside class="side"><div class="side-card"><h3>Resumo</h3><div class="summary"><span>🎯</span><div><strong>Objetivo</strong>Gerar pacientes via WhatsApp</div></div><div class="summary"><span>💰</span><div><strong>Orçamento</strong>R$ 2.000/mês</div></div><div class="summary"><span>📍</span><div><strong>Localização</strong>Curitiba - PR</div></div><div class="summary"><span>💬</span><div><strong>Canal</strong>WhatsApp</div></div><div class="summary"><span>🖼️</span><div><strong>Criativos</strong>3 imagens sugeridas</div></div></div><div class="side-card success"><h3>Estado do draft</h3><div class="summary"><span>✓</span><div><strong>Briefing</strong>Capturado</div></div><div class="summary"><span>✓</span><div><strong>Estratégia</strong>Gerada pela IA</div></div><div class="summary"><span>✓</span><div><strong>Draft único</strong>Sem divergência tela/payload</div></div></div><div class="side-card warning"><h3>Atenções</h3><div class="summary"><span>⚠️</span><div>Remarketing só publica se existir fonte real.</div></div><div class="summary"><span>⚠️</span><div>WhatsApp precisa estar suportado no publisher.</div></div></div></aside></div>
+    </div>
+  </main>
+</div>
+<div class="mobile-footer"><button class="primary" style="width:100%" onclick="nextStep()">Continuar</button></div>
+<aside class="drawer" id="drawer" data-key="">
+  <div class="drawer-head"><h2 id="drawerTitle">Editar público</h2><button class="close" onclick="closeDrawer()">×</button></div>
+  <div id="drawerContent"></div>
+</aside>
+<script>
+  let current=1;const labels=[['Briefing','Concluído'],['Estratégia','IA cria públicos'],['Operacional','Editar campanha'],['Aprovação','Revisão final'],['Publicação','Meta Ads']];
+  const campaignName='Implante Dentário Curitiba';
+  let briefingImages=[];
+  const audiences=[
+    {key:'cold',cls:'cold',badge:'green',title:'1. Novos pacientes',type:'Frio',desc:'Pessoas que ainda não conhecem a clínica, mas têm sinais de interesse em saúde bucal.',pct:'40%',budget:'R$ 800',tags:['Odontologia','Saúde bucal','Clareamento','Implante'],exclusions:['Clientes atuais','Visitantes antigos'],placementsMode:'Automático',placements:['Feed','Stories','Reels'],headline:'Sorriso perfeito começa aqui',copy:'Agende sua avaliação e descubra o melhor tratamento para o seu sorriso.',cta:'Agendar pelo WhatsApp',imageScore:91,imageUrl:'',imageHash:'img_cold',audienceType:'Frio'},
+    {key:'warm',cls:'warm',badge:'blue',title:'2. Engajados Instagram',type:'Morno',desc:'Pessoas que já interagiram com Instagram, visitaram perfil ou viram stories.',pct:'30%',budget:'R$ 600',tags:['Engajamento IG','Stories','Visitantes 30d'],exclusions:['Pessoas inativas 90d'],placementsMode:'Manual',placements:['Feed','Stories'],headline:'Veja por que pacientes em Curitiba escolhem a Clínica Sorriso',copy:'Conheça nossa avaliação especializada para implantes.',cta:'Enviar mensagem',imageScore:87,imageUrl:'',imageHash:'img_warm',audienceType:'Custom Audience'},
+    {key:'hot',cls:'hot',badge:'orange',title:'3. Remarketing',type:'Quente',desc:'Pessoas com maior intenção: cliques no WhatsApp, mensagens e interações recentes.',pct:'30%',budget:'R$ 600',tags:['Cliques WhatsApp','Mensagens','Interação anúncios'],exclusions:['Já convertidos nos últimos 30d'],placementsMode:'Manual',placements:['Feed'],headline:'Últimas vagas para avaliação esta semana',copy:'Fale no WhatsApp e garanta sua consulta exclusiva.',cta:'Enviar mensagem',imageScore:84,imageUrl:'',imageHash:'img_hot',audienceType:'Lookalike'}
+  ];
+
+  function renderSteps(){document.getElementById('steps').innerHTML=labels.map((l,i)=>`<div class="step ${i+1<current?'done':''} ${i+1===current?'active':''}" onclick="goTo(${i+1})"><div class="bubble">${i+1<current?'✓':i+1}</div><div><strong>${l[0]}</strong>${l[1]}</div></div>`).join('')}
+
+  function goTo(n){
+    current=n;
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', Number(p.dataset.page)===n));
+    renderSteps();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function generateStrategy(){
+    assignBestImages();
+    renderCards();
+    goTo(2);
+  }
+
+  function scoreImageMatch(image, audience){
+    let score=image.imageScore || 80;
+    const name=image.name.toLowerCase();
+    if(audience.type==='Frio' && name.match(/sorriso|implante|confiança|premium|curitiba/)) score+=8;
+    if(audience.type==='Morno' && name.match(/instagram|engajamento|stories|perfil/)) score+=8;
+    if(audience.type==='Quente' && name.match(/oferta|urgente|vagas|agende|whatsapp/)) score+=8;
+    return score;
+  }
+
+  function assignBestImages(){
+    if(!briefingImages.length) return;
+    const used=[];
+    audiences.forEach(a=>{
+      const candidate=briefingImages
+        .filter(img=>!used.includes(img))
+        .map(img=>({img,score:scoreImageMatch(img,a)}))
+        .sort((a,b)=>b.score-a.score)[0];
+      if(candidate){
+        a.imageUrl=candidate.img.imageUrl;
+        a.imageScore=candidate.img.imageScore;
+        a.imageHash=`hash_${a.key}_${Date.now()}`;
+        used.push(candidate.img);
+      }
+    });
+  }
+
+  function renderBriefingImages(){
+    const container=document.getElementById('briefingPreview');
+    if(!container) return;
+    if(!briefingImages.length){
+      container.innerHTML='<div style="color:var(--muted);font-size:13px;">Nenhuma imagem enviada ainda. Faça upload no briefing para a IA selecionar o melhor criativo por público.</div>';
+      return;
+    }
+    container.innerHTML=briefingImages.map(img=>`<article class="aud-card"><div class="creative"><img src="${img.imageUrl}" alt="${img.name}" class="creative-image"></div><div class="copy"><strong>${img.name}</strong></div><div class="copy">Score IA ${img.imageScore}</div></article>`).join('');
+  }
+
+  function previewHtml(a){
+    if(a.imageUrl) return `<img src="${a.imageUrl}" alt="${a.title}" class="creative-image">`;
+    return `<div class="preview">${a.img}</div>`;
+  }
+
+  function card(a,creativeOnly=false){
+    const hasDetails=creativeOnly||true;
+    const placementLabel=`<div class="copy"><strong>Posicionamentos:</strong> ${a.placementsMode} — ${a.placements.join(', ')}</div>`;
+    const headlineHtml=`<div class="copy"><strong>Headline:</strong> ${a.headline}</div><div class="copy"><strong>CTA:</strong> ${a.cta}</div><div class="copy">Copy: “${a.copy}”</div>`;
+    return `<article class="aud-card ${a.cls}"><div class="aud-top"><div><div class="aud-title">${a.title}</div><span class="badge ${a.badge}">${a.type}</span></div><button class="ghost" onclick="openDrawer('${a.key}')">Editar</button></div><p class="aud-desc">${a.desc}</p>${creativeOnly?'':`<div class="budget"><div><strong>${a.pct}</strong><br><small>do orçamento</small></div><div><strong>${a.budget}</strong><br><small>/mês</small></div></div><strong>${a.type==='Frio'?'Interesses':'Fontes'}</strong><div class="tags">${a.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`}<div class="creative"><small>${creativeOnly?'Criativo':'Imagem recomendada'} · Score IA ${a.imageScore}</small>${previewHtml(a)}<div class="field"><label>Upload real</label><input type="file" accept="image/*" onchange="handleImageUpload(event,'${a.key}')"></div>${headlineHtml}${placementLabel}</div></article>`;
+  }
+
+  function compareCard(a){
+    return `<article class="aud-card ${a.cls}"><div class="aud-top"><div><div class="aud-title">${a.title}</div><span class="badge ${a.badge}">${a.type}</span></div></div><div class="creative"><small>Score IA ${a.imageScore}</small>${previewHtml(a)}<div class="copy"><strong>${a.headline}</strong></div><div class="copy">${a.cta}</div></div></article>`;
+  }
+
+  function renderCards(){
+    document.getElementById('audienceCards').innerHTML=audiences.map(a=>card(a)).join('');
+    document.getElementById('creativeCards').innerHTML=audiences.map(a=>card(a,true)).join('');
+    document.getElementById('compareCards').innerHTML=audiences.map(a=>compareCard(a)).join('');
+  }
+
+  function getPayload(){
+    return {
+      campaign:{name:campaignName,status:'PAUSED',objective:'LEADS',buying_type:'AUCTION',daily_budget:'2000'},
+      adSets:audiences.map(a=>({name:a.title,status:'PAUSED',budget:a.budget,placementsMode:a.placementsMode,targeting:{audienceType:a.audienceType,include:a.tags,exclude:a.exclusions},placements:a.placements})),
+      creatives:audiences.map(a=>({headline:a.headline,body:a.copy,call_to_action_type:a.cta,image_hash:a.imageHash,preview_image:a.imageUrl||null,score:a.imageScore}))
+    };
+  }
+
+  function renderPayloadInDrawer(){
+    const payloadArea=document.getElementById('drawerPayload');
+    if(payloadArea) payloadArea.textContent=JSON.stringify(getPayload(),null,2);
+  }
+
+  function audienceDrawerHtml(key){
+    const a=audiences.find(item=>item.key===key);
+    return `
+      <div class="field"><label>Nome</label><input id="drawerName" value="${a.title}"></div>
+      <div class="field"><label>Tipo de público</label><select id="drawerType"><option value="Frio"${a.type==='Frio'?' selected':''}>Frio</option><option value="Morno"${a.type==='Morno'?' selected':''}>Morno</option><option value="Quente"${a.type==='Quente'?' selected':''}>Quente</option><option value="Lookalike"${a.type==='Lookalike'?' selected':''}>Lookalike</option><option value="Custom Audience"${a.type==='Custom Audience'?' selected':''}>Custom Audience</option></select></div>
+      <div class="field"><label>Público / Fontes</label><textarea id="drawerSources">${a.tags.join(', ')}</textarea></div>
+      <div class="field"><label>Excluir público</label><textarea id="drawerExclusions">${a.exclusions.join(', ')}</textarea></div>
+      <div class="field"><label>Headline</label><input id="drawerHeadline" value="${a.headline}"></div>
+      <div class="field"><label>Copy</label><textarea id="drawerCopy">${a.copy}</textarea></div>
+      <div class="field"><label>CTA</label><select id="drawerCTA"><option${a.cta==='Agendar pelo WhatsApp'?' selected':''}>Agendar pelo WhatsApp</option><option${a.cta==='Enviar mensagem'?' selected':''}>Enviar mensagem</option><option${a.cta==='Saiba mais'?' selected':''}>Saiba mais</option></select></div>
+      <div class="field"><label>Posicionamentos</label><select id="drawerPlacementMode"><option value="Automático"${a.placementsMode==='Automático'?' selected':''}>Automático</option><option value="Manual"${a.placementsMode==='Manual'?' selected':''}>Manual</option></select></div>
+      <div class="field"><label>Placements</label><textarea id="drawerPlacements">${a.placements.join(', ')}</textarea></div>
+      <div class="field"><label>Upload de imagem</label><input type="file" accept="image/*" onchange="handleImageUpload(event,'${a.key}')"></div>
+      <div class="field"><label>Score da imagem (IA)</label><input value="${a.imageScore}" readonly></div>
+      <div class="actions"><button class="primary" onclick="saveDrawerEdits()">Salvar alterações</button><button class="secondary" onclick="closeDrawer()">Cancelar</button></div>
+    `;
+  }
+
+  function openDrawer(type,key){
+    const names={cold:'Editar público frio + criativo',warm:'Editar público morno + criativo',hot:'Editar público quente + criativo',technical:'Detalhes técnicos',adsets:'Editar conjuntos',creative:'Gerar variações com IA',payload:'Payload técnico'};
+    const drawer=document.getElementById('drawer');
+    document.getElementById('drawerTitle').textContent=names[type]||'Editar';
+    drawer.dataset.key=key||'';
+    const content=document.getElementById('drawerContent');
+    if(['cold','warm','hot'].includes(type)){
+      content.innerHTML=audienceDrawerHtml(type);
+    } else if(type==='technical'){
+      content.innerHTML=`<div class="card"><h3>Detalhes técnicos</h3><ul class="checks"><li>Cada ad set nasce pausado com orçamento definido.</li><li>Headlines, CTA e imagens estão amarrados à intenção do público.</li><li>Posicionamentos per ad set podem ser automáticos ou manuais.</li><li>O payload JSON reflete a configuração final do Meta Ads.</li></ul></div>`;
+    } else if(type==='adsets'){
+      content.innerHTML=`<div class="card"><h3>Configuração de Ad Set</h3><ul class="checks"><li>Cold: automático para alcance amplo.</li><li>Warm: manual para Feed e Stories.</li><li>Hot: manual para Feed específico e remarketing.</li></ul></div>`;
+    } else if(type==='creative'){
+      content.innerHTML=`<div class="card"><h3>Gerar variações com IA</h3><p class="subtitle">A IA pode sugerir headlines e CTAs adicionais. Use o upload para ver o preview da imagem real.</p><div class="actions"><button class="primary" onclick="closeDrawer()">Fechar</button></div></div>`;
+    } else if(type==='payload'){
+      content.innerHTML=`<div class="field"><label>Payload Meta Ads</label><pre id="drawerPayload"></pre></div><div class="actions"><button class="primary" onclick="closeDrawer()">Fechar</button></div>`;
+      setTimeout(renderPayloadInDrawer,0);
+    }
+    drawer.classList.add('open');
+  }
+
+  function closeDrawer(){document.getElementById('drawer').classList.remove('open');}
+
+  function handleBriefingUpload(event){
+    const files=Array.from(event.target.files||[]);
+    if(!files.length) return;
+    files.forEach(file=>{
+      const reader=new FileReader();
+      reader.onload=()=>{
+        briefingImages.push({
+          name:file.name,
+          imageUrl:reader.result,
+          imageScore:Math.max(70,Math.min(99,Math.floor(80 + Math.random()*16))),
+          imageHash:`briefing_${Date.now()}_${Math.random().toString(36).slice(2)}`
+        });
+        renderBriefingImages();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function handleImageUpload(event,key){
+    const file=event.target.files&&event.target.files[0];
+    if(!file) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const audience=audiences.find(item=>item.key===key);
+      if(audience){
+        audience.imageUrl=reader.result;
+        audience.imageScore=Math.max(70,Math.min(99,Math.floor(85 + Math.random()*10)));
+        audience.imageHash=`hash_${key}_${Date.now()}`;
+        renderCards();
+        renderPayloadInDrawer();
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function saveDrawerEdits(){
+    const drawer=document.getElementById('drawer');
+    const key=drawer.dataset.key;
+    if(!key) return closeDrawer();
+    const audience=audiences.find(item=>item.key===key);
+    if(!audience) return closeDrawer();
+    audience.title=document.getElementById('drawerName').value;
+    audience.type=document.getElementById('drawerType').value;
+    audience.tags=document.getElementById('drawerSources').value.split(',').map(t=>t.trim()).filter(Boolean);
+    audience.exclusions=document.getElementById('drawerExclusions').value.split(',').map(t=>t.trim()).filter(Boolean);
+    audience.headline=document.getElementById('drawerHeadline').value;
+    audience.copy=document.getElementById('drawerCopy').value;
+    audience.cta=document.getElementById('drawerCTA').value;
+    audience.placementsMode=document.getElementById('drawerPlacementMode').value;
+    audience.placements=document.getElementById('drawerPlacements').value.split(',').map(t=>t.trim()).filter(Boolean);
+    renderCards();
+    renderPayloadInDrawer();
+    closeDrawer();
+  }
+
+  function validateBeforePublish(){
+    const errors=[];
+    audiences.forEach(a=>{
+      if(!a.headline) errors.push(`Criativo “${a.title}” precisa de headline.`);
+      if(!a.copy) errors.push(`Criativo “${a.title}” precisa de copy.`);
+      if(!a.cta) errors.push(`Criativo “${a.title}” precisa de CTA.`);
+      if(!a.imageUrl) errors.push(`Criativo “${a.title}” precisa de imagem real.`);
+      if(a.placementsMode==='Manual' && (!a.placements || a.placements.length===0)) errors.push(`Ad Set “${a.title}” precisa de placements manuais.`);
+    });
+    if(!audiences.some(a=>a.type==='Frio')) errors.push('É necessário manter ao menos um público frio.');
+    return errors;
+  }
+
+  function publishCampaign(){
+    const errors=validateBeforePublish();
+    const errorsEl=document.getElementById('validationErrors');
+    const listEl=document.getElementById('validationList');
+    if(errors.length){
+      errorsEl.style.display='block';
+      listEl.innerHTML=errors.map(e=>`<li>${e}</li>`).join('');
+      window.scrollTo({top:0,behavior:'smooth'});
+      return;
+    }
+    errorsEl.style.display='none';
+    goTo(5);
+  }
+
+  renderSteps();renderCards();renderBriefingImages();
+</script>
+</body>
+</html>
